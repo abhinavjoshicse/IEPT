@@ -25,7 +25,7 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
   });
 });
 
-const sectionKeys = ['home', 'services', 'products', 'about', 'contact'];
+const sectionKeys = ['home', 'about', 'services', 'contracting', 'products', 'team', 'contact'];
 const sections = sectionKeys.map((key) => document.getElementById(key)).filter(Boolean);
 const setActiveSection = () => {
   const line = window.innerHeight * 0.36;
@@ -78,9 +78,9 @@ if (!reduceMotion) {
     { y: 0, opacity: 1, duration: 0.85, stagger: 0.11, ease: 'power3.out', delay: 0.15 },
   );
 
-  // The three approach cards arrive as a single visual sequence.
+  // The three pillar cards arrive as a single visual sequence.
   gsap.fromTo(
-    '.image-card',
+    '.pillar',
     { y: 64, opacity: 0, scale: 0.96 },
     {
       y: 0,
@@ -127,12 +127,11 @@ if (!reduceMotion) {
     ease: 'none',
     scrollTrigger: { trigger: '.cta-panel', start: 'top bottom', end: 'bottom top', scrub: true },
   });
-  gsap.to('.layer-visual figure img', {
-    scale: 1.08,
-    yPercent: 4,
-    ease: 'none',
-    scrollTrigger: { trigger: '.about-section', start: 'top bottom', end: 'bottom top', scrub: true },
-  });
+  gsap.fromTo(
+    '.contract-photo img',
+    { scale: 1.12 },
+    { scale: 1, ease: 'none', scrollTrigger: { trigger: '.contract-photo', start: 'top bottom', end: 'bottom top', scrub: true } },
+  );
 
   // Fine-pointer interactions: magnetic CTAs, tactile ripples, and shallow card tilt.
   if (matchMedia('(pointer: fine)').matches) {
@@ -159,7 +158,7 @@ if (!reduceMotion) {
       });
     });
 
-    document.querySelectorAll('.product-card, .image-card').forEach((card) => {
+    document.querySelectorAll('.product-card, .pillar').forEach((card) => {
       card.addEventListener('pointermove', (event) => {
         const rect = card.getBoundingClientRect();
         const x = (event.clientX - rect.left) / rect.width - 0.5;
@@ -169,25 +168,6 @@ if (!reduceMotion) {
         gsap.to(card, { rotateY: x * 4, rotateX: y * -4, y: -6, duration: 0.35, ease: 'power2.out', transformPerspective: 900 });
       });
       card.addEventListener('pointerleave', () => gsap.to(card, { rotateX: 0, rotateY: 0, y: 0, duration: 0.6, ease: 'power3.out' }));
-    });
-  }
-
-  const layerVisual = document.querySelector('.layer-visual');
-  if (layerVisual && matchMedia('(pointer: fine)').matches) {
-    layerVisual.addEventListener('pointermove', (event) => {
-      const rect = layerVisual.getBoundingClientRect();
-      const rx = (event.clientY - rect.top) / rect.height - 0.5;
-      const ry = (event.clientX - rect.left) / rect.width - 0.5;
-      gsap.to(layerVisual.querySelector('figure'), {
-        rotateX: rx * -3,
-        rotateY: ry * 4,
-        duration: 0.5,
-        ease: 'power2.out',
-        transformPerspective: 900,
-      });
-    });
-    layerVisual.addEventListener('pointerleave', () => {
-      gsap.to(layerVisual.querySelector('figure'), { rotateX: 0, rotateY: 0, duration: 0.7, ease: 'power3.out' });
     });
   }
 }

@@ -2,6 +2,15 @@
 
 Deviations from `IEPT_MASTER_INSTRUCTIONS.md` v1.0, each with its reason (spec: SHOULD-deviations need a written reason).
 
+## 3.0.0 — 2026-12-07 (company brochure update)
+- **Rebrand to IEIT — Indocore Engineering & Infrastructure Technologies** (was IEPT — Indocore Engineering & Pavement Technologies). Source: `IEIT company brochure` PDF (Nov 2026); the brochure wins wherever older copy conflicted.
+- **Logo:** official hexagon mark extracted from the brochure (`public/images/logo-mark.webp`) with an INDO/CORE wordmark in HTML; new `favicon.png`, `apple-touch-icon.png`, `og-image.jpg`. Old block-letter IEPT SVG logo and `favicon.svg` removed.
+- **Brand colours:** navy `#13294B` + green `#4FA83A` sampled from the logo; hexagon/diagonal geometry echoing the brochure. Light + dark mode kept.
+- **Content (all from the brochure):** hero "Building Strength. Paving Progress."; three pillars; corporate overview + philosophy; Advanced Advisory & Structural Design (4 services); Precision Execution & Asset Rehabilitation (3); Next-Generation Construction Chemicals (3); leadership (Dr. Akshay Kumar Sutariya, Dr. N. Darshan; ASTM / AASHTO / EN / IS); Partner With Us contact.
+- **Contact:** HQ Surat, Gujarat, India · info@indocore.co.in · www.indocore.co.in · +91 261 350 4200 (replaces the old phone/email).
+- **Stats band:** lorem "00" placeholders replaced with figures that follow from the brochure (3 divisions, 10 capabilities, 4 standards, 2 doctoral founders).
+- **Photos:** cropped from the brochure pages (`public/images/*.webp`); old `iept-highway-hero.png` (2.7 MB) removed.
+
 ## 2.2.0 — 2026-09-29
 - **Home headline:** marker stroke under "layer" removed (contact heading keeps its accent).
 - **Natural road materials** (`src/three/paintNatural.js`, painted in the Worker): per-layer aggregate that matches the real material — compacted earth (subgrade), coarse gravel in sandy fines (GSB), angular crushed stone (WMM), bitumen-coated aggregate (DBM), fine-aggregate asphalt (BC). Each layer gets an albedo with contact shadows + highlights, gentle large-scale tonal variation, and a **normal map** from a height field, so stones catch the light. Seamless tiles, 768 px (384 px on low tier). Old speckle painter no longer used by the road.

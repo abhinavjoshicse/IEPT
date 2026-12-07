@@ -1,7 +1,7 @@
 // Light/dark state, persistence, OS-follow, and the `themechange` event (Section 10).
 const KEY = 'iept-theme';
 const root = document.documentElement;
-const BG = { light: '#ECEAE4', dark: '#0C0D0B' };
+const BG = { light: '#ffffff', dark: '#08121f' };
 let animTimer = 0;
 
 export function getTheme() {
